@@ -1,0 +1,135 @@
+/* Global Layout */
+body.admin-body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f7fb;
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 230px;
+  background: linear-gradient(180deg, #1e3c72, #2a5298);
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+.sidebar:hover {
+  width: 250px;
+}
+.sidebar-logo {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  padding-left: 20px;
+}
+.sidebar-logo span {
+  color: #ffcc00;
+}
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sidebar ul li {
+  padding: 12px 20px;
+  margin: 6px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.sidebar ul li:hover, 
+.sidebar ul li.active {
+  background: rgba(255,255,255,0.2);
+  transform: translateX(5px);
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 230px;   /* ✅ keeps content away from sidebar */
+  padding: 20px;
+  flex: 1;
+  width: calc(100% - 230px);
+  transition: margin-left 0.3s ease, width 0.3s ease;
+}
+.sidebar:hover ~ .main-content {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+}
+.header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #2a5298;
+}
+.header p {
+  color: #555;
+}
+
+/* Card UI */
+.card {
+  background: white;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Table */
+#excelTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+#excelTable th, #excelTable td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+#excelTable th {
+  background: #1e3c72;
+  color: white;
+}
+
+/* Buttons */
+.chart-buttons {
+  margin: 20px 0;
+  display: flex;
+  gap: 15px;
+}
+.chart-buttons button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #1e3c72, #2a5298);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+.chart-buttons button:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(90deg, #2a5298, #1e3c72);
+}
+
+/* Charts */
+.charts-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.chart-box {
+  height: 350px;
+}
+.chart-box canvas {
+  width: 100% !important;
+  height: 280px !important;
+}

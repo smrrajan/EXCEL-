@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel Analytics Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Chart.js & XLSX -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body class="admin-body">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 class="sidebar-logo">MyAdmin<span>Pro</span></h2>
+    <ul>
+      <li class="active">🏠 DASHBOARD</li>
+      <li>👤LOGIN/SIGNUP</li>
+      <li id="logoutBtn">🚪LOGOUT</li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="header">
+      <h1>📊 Excel Analytics Dashboard</h1>
+      <p>Upload Excel, Preview Data & Generate Charts</p>
+    </header>
+
+    <!-- Upload Excel -->
+    <section class="upload-excel card">
+      <h2>📂 Upload Excel File</h2>
+      <input type="file" id="excelFile" accept=".xlsx, .xls">
+      <table id="excelTable">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Buttons -->
+    <div class="chart-buttons">
+      <button id="showBarChart">Show Bar Chart</button>
+      <button id="showPieChart">Show Pie Chart</button>
+    </div>
+
+    <!-- Charts Section -->
+    <section class="charts-section">
+      <div class="chart-box card">
+        <h2>📊 Bar Chart View</h2>
+        <canvas id="dynamicBarChart"></canvas>
+      </div>
+      <div class="chart-box card">
+        <h2>🥧 Pie Chart View</h2>
+        <canvas id="dynamicPieChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script src="scripts.js"></script>
+</body>
+</html>
